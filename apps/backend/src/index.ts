@@ -1,4 +1,4 @@
-import { hasPostText, type PostDraft } from '@synco/core'
+import { env } from "./config/env.ts";
 
-const draft: PostDraft = { content: 'Привет, Synco!' }
-console.log('[backend] В черновике есть текст:', hasPostText(draft))
+console.log(`PORT: ${env.PORT}`);
+console.log(`type PORT: ${typeof env.PORT}`);
