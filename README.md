@@ -42,3 +42,6 @@ pnpm dev
 - [Структура проекта, имена пакетов и импорты](docs/architecture/overview.md)
 - [Установка и обновление библиотек, добавление пакета](docs/development.md)
 - [Командная работа и подготовка Pull Request](CONTRIBUTING.md)
+
+## Отчёт по практике
+- https://docs.google.com/document/d/1SLL1jsMuXvgY21Cxe43MIFz64JdkcH3K/edit?usp=sharing&ouid=108725361148901307578&rtpof=true&sd=true

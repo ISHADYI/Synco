@@ -1,4 +1,14 @@
-import { hasPostText, type PostDraft } from '@synco/core'
+import { serve } from "@hono/node-server";
+import app from "./app.ts";
+import { env } from "./config/env.ts";
 
-const draft: PostDraft = { content: 'Привет, Synco!' }
-console.log('[backend] В черновике есть текст:', hasPostText(draft))
+serve(
+  {
+    fetch: app.fetch,
+    port: env.PORT,
+    hostname: "127.0.0.1",
+  },
+  (info) => {
+    console.log(`Backend is running on http://127.0.0.1:${info.port}`);
+  },
+);
