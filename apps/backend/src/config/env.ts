@@ -1,0 +1,8 @@
+import z from "zod";
+
+const envSchema = z.object({
+  PORT: z.coerce.number().int().positive().max(65535).default(3000),
+});
+
+
+export const env = envSchema.parse(process.env);
