@@ -1,4 +1,8 @@
-import { hasPostText, type PostDraft } from '@synco/core'
+import { bot } from "./bot/bot.ts";
 
-const draft: PostDraft = { content: 'Привет, Synco!' }
-console.log('[telegram-bot] В черновике есть текст:', hasPostText(draft))
+bot.launch(() => {
+  console.log("Telegram bot started");
+});
+
+process.once("SIGINT", () => bot.stop("SIGINT"));
+process.once("SIGTERM", () => bot.stop("SIGTERM"));
