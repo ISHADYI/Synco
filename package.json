@@ -1,0 +1,19 @@
+{
+  "name": "synco",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "dev": "pnpm --filter './apps/*' --parallel run dev",
+    "dev:backend": "pnpm --filter @synco/backend run dev",
+    "dev:frontend": "pnpm --filter @synco/frontend run dev",
+    "dev:bot": "pnpm --filter @synco/telegram-bot run dev",
+    "typecheck": "pnpm -r run typecheck",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "check": "pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
