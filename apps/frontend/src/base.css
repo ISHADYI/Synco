@@ -1,0 +1,88 @@
+@font-face {
+  font-family: Inter;
+  src: url('./assets/fonts/Inter-V.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('./assets/fonts/BebasNeue-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0d0d0d;
+  --field: #181818;
+  --ink: #f4f3ef;
+  --muted: #acacac;
+  --line: #303030;
+  --edge: #393939;
+  --ease: cubic-bezier(.22, .7, .27, 1);
+  --control: 160ms var(--ease);
+  --enter: 250ms var(--ease);
+  --radius: 9px;
+  --gap: 24px;
+  --label-gap: 14px;
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: Inter, Arial, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  accent-color: var(--ink);
+  scrollbar-color: #505050 var(--bg);
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+::selection { color: var(--bg); background: var(--ink) }
+a, button, input, textarea { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent }
+button, input, textarea { padding: 0; border: 0; background: none; min-width: 0 }
+button, a { cursor: pointer; text-decoration: none; touch-action: manipulation }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  transition: background-color var(--control), color var(--control), border-color var(--control),
+    transform var(--control), opacity var(--control);
+}
+button:disabled { cursor: wait }
+button:disabled:not([aria-busy=true]) { opacity: .63 }
+button:active:not(:disabled) { transform: translateY(1px) }
+input:focus, textarea:focus { outline: none }
+:is(a, button, input, textarea):focus-visible {
+  outline: 2px solid #fff; outline-offset: 4px; border-radius: var(--radius);
+}
+[hidden] { display: none !important }
+.mono, .date-field input { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums }
+.icon { width: 20px; height: 20px; display: block; flex-shrink: 0 }
+.container { width: min(88%, 1280px); margin-inline: auto }
+.outline, .primary {
+  border-radius: var(--radius);
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: .9375rem;
+  font-weight: 540;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.outline { border: 1px solid #525252 }
+.primary { background: var(--ink); color: #0e0e0e; border: 1px solid transparent }
+.icon-btn { width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0; color: var(--muted) }
+.flipped { transform: rotate(180deg) }
+.chevron { margin-left: auto; transition: transform var(--control) }
+.field {
+  background: var(--field); border-radius: var(--radius); border: 1px solid var(--edge);
+  transition: border-color var(--control), background-color var(--control);
+}
+.field:focus-within, .field[aria-expanded=true] { border-color: #9c9c9c }
+.field[aria-invalid=true] { border-color: #e4e4e4 }
+.popover {
+  z-index: 8; position: absolute; background: #1c1c1c; border-radius: 11px;
+  border: 1px solid #484848; box-shadow: 0 12px 32px #0009;
+}
+.popover button:focus-visible { outline-offset: -2px }
+.error, .status p {
+  display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; font-weight: 510;
+  color: var(--ink); font-size: .875rem; margin-top: 10px;
+}
+.error .icon, .status .icon { width: 17px; height: 17px; margin-top: 1px }

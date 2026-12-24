@@ -1,0 +1,93 @@
+/* The grid and orbit extend beyond the preview. Only the artwork is clipped. */
+.hero { position:relative; isolation:isolate; overflow:clip }
+.hero-grid {
+  display:grid; grid-template-columns: 54% 46%; align-items:center;
+  min-height:clamp(35.5rem,46.6vw,45rem); padding-block: clamp(4.8rem,6.6vw,6.6rem);
+}
+.intro { position:relative; z-index:2; min-width:0 }
+.intro > * { animation: rise .67s var(--ease) both }
+.intro .telegram-label { margin-bottom:clamp(1.7rem,2.1vw,2.05rem) }
+.telegram-label span {
+  width:1.55rem; height:1.55rem; border-radius:50%; display:grid; place-items:center;
+  background:var(--ink); color:#111; flex-shrink:0;
+}
+.telegram-label .icon { width:1.13rem; height:1.13rem; margin-left:-.09rem }
+.intro h1 {
+  font-size: min(8.35vw,8.07rem); line-height:.892; letter-spacing:-.006em;
+  margin:.04em 0 -.05em -.02em; -webkit-text-stroke:.035em;
+  animation-delay: .065s;
+}
+.intro h1 span { white-space:nowrap; display:block; width:max-content; transform:scaleX(.91); transform-origin:left }
+.intro h1 span + span { transform:scaleX(.933) }
+.intro .lead { max-width:min(95%,32rem); margin-top:clamp(1.45rem,1.9vw,1.9rem); animation-delay:.13s }
+.intro .cta-pair { animation-delay:.19s }
+.hero-art {
+  position:relative; width:100%; align-self:stretch; display:grid; place-items:center;
+  container-type:inline-size; min-width:0;
+}
+.hero-art::before {
+  content:""; position:absolute; width:165%; height:170%; top:50%; left:48%; transform:translate(-50%,-50%);
+  background-image: var(--grid); background-size: 11cqw 11cqw; background-position:center center;
+  mask-image:radial-gradient(ellipse 52% 64% at 57% 47%, #000 29%, #000a 58%,transparent 90%);
+}
+.art-canvas {
+  position:absolute; width:100%; height:90cqw; top:50%; left:0; transform:translateY(-51%);
+  pointer-events:none; font-size:clamp(14px,2.76cqw,17px);
+}
+.art-canvas::before,.art-canvas::after {
+  content:''; width: 14px; height:14px; position:absolute;
+  background:linear-gradient(90deg,transparent 46%,#858585 46% 54%, transparent 54%),
+             linear-gradient(transparent 46%,#858585 46% 54%,transparent 54%);
+}
+.art-canvas::before { left:calc(9.5% - 7px); top:calc(7.5% - 7px) }
+.art-canvas::after { left:calc(97.5% - 7px); top:calc(93% - 7px) }
+.flight-path { position:absolute; width:110%; left:-4%; top:-1%; stroke:#818181; stroke-width:1.1; stroke-dasharray:5 6; transform:rotate(-17deg); opacity:.82 }
+.post-visual {
+  position:absolute; left:18%; width:65%; top:49%; transform:translateY(-50%) rotate(-6deg);
+  padding:0 1.05em 1.35em; border: 1px solid #494949; border-radius:1.35em;
+  background:linear-gradient(130deg,#232323,#171717 70%); box-shadow:0 32px 55px -14px #000b,inset 0 1px 0 #ffffff0d;
+  animation: card-on .92s var(--ease) both; transition: transform .6s var(--ease);
+}
+@keyframes card-on { from { opacity:0; translate: 0 20px; rotate: -3deg } }
+.mini-head { display:flex; align-items:center; gap:.77em; padding: 1em .08em .96em }
+.peak-mark { flex:none; width:2.55em; height:2.55em; border-radius:50%; background:var(--ink); color:#151515; display:grid; place-items:center }
+.peak-mark svg { width:72%; height:72% }
+.mini-head strong,.mini-head small { display:block }
+.mini-head strong { font-size:1em; font-weight:640; line-height:1.3; letter-spacing:-.02em }
+.mini-head small { margin-top:.15em; font-size:max(.8em,.75rem); color:#b6b6b6; letter-spacing:0 }
+.ellipsis { margin-left:auto; display:flex; gap:.23em; padding:.75em .4em }
+.ellipsis i { width:.22em; height:.22em; border-radius:50%; background:var(--ink) }
+.visual-image { position:relative }
+.peak-image { width:100%; aspect-ratio:1.9; object-fit:cover; border-radius:.72em; filter:grayscale(1) }
+.mini-body { padding:.95em .18em .15em }
+.mini-body strong { font-weight:650; font-size:1.16em; letter-spacing:-.028em }
+.mini-body p { font-size:max(.915em,.86rem); color:#cdcdcd; margin-top:.35em; line-height:1.42; text-wrap:pretty; letter-spacing:-.015em }
+.silver-plane {
+  position:absolute; width:32%; top:1%; right:-.5%; aspect-ratio:1; object-fit:contain;
+  transform:rotate(5deg); filter: grayscale(1) drop-shadow(0 15px 13px #0007);
+  animation: fly-in .92s .15s var(--ease) both, drift 7s 1.25s ease-in-out infinite;
+}
+@keyframes fly-in { from { opacity:0; translate:-24px 24px } }
+@keyframes drift { 0%,100% { translate:0 0 } 50% { translate:2px -6px } }
+.floating-time,.floating-check {
+  position:absolute; display:flex; align-items:center; gap:.58em; font-size:.96em;
+  line-height:1.2; font-weight:560; white-space:nowrap; box-shadow:0 10px 24px #0007;
+  animation:rise .75s .32s var(--ease) both; transition:transform .5s var(--ease)
+}
+.floating-time {
+  top:calc(100% - .8em); left:-25%; padding:1.08em 1.2em; background:linear-gradient(130deg,#303030,#1c1c1c);
+  border:1px solid #545454; border-radius:.92em; transform:rotate(10deg);
+}
+.floating-time i { height:1.3em; width:1px; background:#555; margin-inline:.32em }
+.floating-time .icon,.floating-check .icon { width:1.3em; height:1.3em }
+.floating-check {
+  right:-28%; bottom:3%; color:#121212; background:var(--ink); padding:.84em 1.12em;
+  border-radius:3em; animation-delay:.48s; transform:rotate(11deg)
+}
+.floating-check .icon { stroke-width:2 }
+.hero-art figcaption { position:absolute; top:calc(50% + 45cqw + 1.05rem); left:50%; transform:translateX(-50%); white-space:nowrap; font-size:.8rem; color:#a4a4a4 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .hero-art:hover .post-visual { transform: translateY(-51%) rotate(-4deg) }
+  .hero-art:hover .floating-time { transform:translateY(4px) rotate(7deg) }
+  .hero-art:hover .floating-check { transform:translateX(4px) rotate(8deg) }
+}
