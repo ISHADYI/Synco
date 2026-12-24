@@ -7,8 +7,8 @@
     "dev": "node --watch --conditions=development --env-file-if-exists=.env src/index.ts",
     "start": "node --env-file-if-exists=.env dist/index.js",
     "test": "node --conditions=development --test test/*.test.mjs",
-    "typecheck": "tsc --noEmit",
-    "build": "tsc"
+    "typecheck": "prisma generate && tsc --noEmit",
+    "build": "prisma generate && tsc"
   },
   "dependencies": {
     "@hono/node-server": "^2.2.0",
