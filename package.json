@@ -11,7 +11,16 @@
     "typecheck": "pnpm -r run typecheck",
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",
-    "check": "pnpm typecheck && pnpm test"
+    "check": "pnpm typecheck && pnpm test",
+
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f db",
+    "db:validate": "pnpm --filter @synco/backend exec prisma validate",
+    "db:format": "pnpm --filter @synco/backend exec prisma format",
+    "db:generate": "pnpm --filter @synco/backend exec prisma generate",
+    "db:migrate": "pnpm --filter @synco/backend exec prisma migrate dev",
+    "db:studio": "pnpm --filter @synco/backend exec prisma studio"
   },
   "devDependencies": {
     "typescript": "5.9.3"
