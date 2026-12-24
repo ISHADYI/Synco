@@ -1,0 +1,101 @@
+@import './home/hero.css';
+@import './home/sections.css';
+@import './home/demo.css';
+
+:root {
+  --content: min(89%, 86rem);
+  --nav-h: clamp(4.875rem,6.1vw,5.75rem);
+  --headline: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --muted: #b6b6b6;
+  --soft: #a4a4a4;
+  --motion: .32s cubic-bezier(.2,.72,.26,1);
+  --spacing: clamp(4.5rem,7.35vw,7.4rem);
+  --gutter: clamp(2.4rem,4vw,4rem);
+  --grid: linear-gradient(90deg, #ffffff10 1px, transparent 1px),
+          linear-gradient(#ffffff10 1px,transparent 1px);
+}
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h) }
+#app { overflow: clip }
+h1,h2,h3,p,figure,ul,ol { margin: 0 }
+ul,ol { list-style: none; padding: 0 }
+a,button,input,textarea,select { letter-spacing: -.025em }
+img { display: block; max-width: 100%; height: auto }
+select { font: inherit; color: inherit; background: var(--field); cursor: pointer }
+:where(a,button,select,input,textarea):focus-visible { outline: 2px solid #fff; outline-offset: 4px }
+body { letter-spacing: -.022em }
+.wrap { width: var(--content); margin-inline: auto }
+.skip { position:fixed; z-index: 20; left: 1rem; top: 1rem; background: var(--ink); color: var(--bg); padding: 1rem; transform: translateY(-165%) }
+.skip:focus { transform: none }
+h1,h2,.num,.micro-display,.cover span {
+  font-family: var(--headline); font-weight: 700; text-transform: uppercase;
+  letter-spacing: -.007em; line-height: .96; -webkit-text-stroke: .026em;
+}
+h2 { font-size: clamp(3.2rem,5.4vw,5.25rem); margin: .045em 0 -.055em -.013em; text-wrap: balance }
+h3 { font-weight: 590; letter-spacing: -.042em; line-height: 1.18; font-size: clamp(1.25rem,1.65vw,1.65rem) }
+p { color: var(--muted); line-height: 1.53; text-wrap: pretty; font-size: 1rem }
+.lead { font-size: clamp(1rem,1.32vw,1.23rem); line-height: 1.52 }
+.note,figcaption,.demo-label,.copyright { font-size: .875rem; line-height: 1.48; color: var(--soft); letter-spacing: -.012em }
+.eyebrow,.telegram-label {
+  display:flex; align-items:center; gap: .75rem; color: #d3d3d3; font: 500 .85rem/1.35 var(--mono);
+  text-transform: uppercase; letter-spacing: .045em; margin-bottom: 1.55rem;
+}
+.eyebrow::before {
+  content: ''; width: 1.05rem; height: .85rem; display:block; transform: skew(-25deg);
+  background: repeating-linear-gradient(90deg,var(--ink) 0 18%,transparent 18% 40%); margin-left: .13rem;
+}
+.action {
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 1.5rem;
+  gap: 1rem; min-height: 3.45rem; border-radius: .65rem; font-size: 1rem;
+  font-weight: 560; line-height: 1.2; text-align:center; border: 1px solid transparent;
+  transition: background var(--motion), border-color var(--motion), color var(--motion), transform var(--motion);
+}
+.action .icon { width: 1.2rem; height: 1.2rem; transition: transform var(--motion); stroke-width: 1.9 }
+.fill { background: var(--ink); color: #111 }
+.line { background: var(--bg); color: var(--ink); border-color: #555 }
+.cta-pair { display: flex; align-items: stretch; gap: .875rem; flex-wrap:wrap; margin-top: 2.15rem }
+.lead + .action { margin-top: 1.7rem }
+@media (hover: hover) {
+  .fill:hover { background:#d3d3d3; border-color:#d3d3d3 }
+  .line:hover { background: #222; border-color: #888 }
+  .action:hover .icon { transform: translate(2px,-2px) }
+  .line:hover .icon { transform: translateY(3px) }
+  .nav-login:hover,.icon-btn:hover:not(:disabled) { color: white; background: #252525 }
+}
+.action:active,.nav-login:active { transform: scale(.968) }
+.main-header { position: sticky; inset: 0 0 auto; z-index: 12; background: #0d0d0df7; border-bottom: 1px solid #2b2b2b; backdrop-filter: blur(12px) }
+.header-box { height: var(--nav-h); display: grid; align-items:center; grid-template-columns: 1fr auto 1fr }
+.brand { display:block; width: clamp(7.5rem,9.3vw,9rem); aspect-ratio: 3.95; position: relative; overflow:hidden; flex-shrink: 0 }
+.brand img { max-width: none; position:absolute; width:121.2%; left:-10.6%; top:-36%; height:auto }
+.nav-links,.header-actions { display: flex; align-items: center; gap:clamp(1.6rem,2.7vw,2.75rem) }
+.nav-links a,.nav-login { color:#cbcbcb; font-size:.9375rem; line-height: 1.4; font-weight: 480; position:relative; transition: color var(--motion), background var(--motion) }
+.nav-links a::after { content:''; position:absolute; left:0; right:0; bottom:-.42rem; height:1px; background:currentColor; transform:scaleX(0); transform-origin: left center; transition:transform var(--motion) }
+.nav-links a:is(:hover,[aria-current],:focus-visible) { color:white }
+.nav-links a:is(:hover,[aria-current],:focus-visible)::after { transform:scaleX(1) }
+.nav-login { color:var(--ink); padding:.75rem; border-radius: .6rem }
+.header-actions { gap:1.1rem; justify-self:end }
+.action.start { font-size:.94rem; min-height:2.7rem; padding-inline:1.23rem; gap:.68rem; border-radius:.58rem }
+.start .icon { width:1.05rem; height:1.05rem }
+.nav-toggle,.nav-login.mobile-only { display:none }
+.modal { background:transparent; color:var(--ink); padding:0; width:min(28rem,90vw); border:0; border-radius:1rem }
+.modal>div { background:#181818; border:1px solid #393939; border-radius:1rem; padding:2.15rem }
+.modal[open] { animation: rise .3s var(--ease) both }
+.modal::backdrop { background:#000b; backdrop-filter: blur(6px) }
+.modal h2 { font-size:2.75rem }
+.modal p { margin:1.15rem 0 1.6rem }
+.close-modal { position:absolute; top:.75rem; right:.75rem }
+body:has(.modal[open]) { overflow:hidden }
+@keyframes rise {
+  from { opacity:0; translate: 0 18px }
+  to { opacity:1; translate: 0 0 }
+}
+@keyframes line-grow { from { transform: scaleX(.1); opacity:.2 } }
+[data-in].entered { animation:rise .65s var(--ease) both; animation-delay: calc(var(--i,0) * 70ms) }
+.ruled { position:relative }
+.ruled::before { content:""; display:block; position:absolute; inset:0 0 auto; height:1px; background:var(--line); transform-origin:left }
+.ruled.entered::before { animation:line-grow .85s var(--ease) both }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto !important }
+  *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior:auto !important }
+  .action:active,.nav-login:active,.action:hover .icon { transform:none }
+}

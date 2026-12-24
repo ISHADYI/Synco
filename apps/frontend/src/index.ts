@@ -1,4 +1,7 @@
-import { hasPostText, type PostDraft } from '@synco/core'
+import { createApp } from 'vue'
+import Home from './Home.vue'
+import './base.css'
+import './home.css'
+import './home/responsive.css'
 
-const draft: PostDraft = { content: 'Привет, Synco!' }
-console.log('[frontend] В черновике есть текст:', hasPostText(draft))
+createApp(Home).mount('#app')

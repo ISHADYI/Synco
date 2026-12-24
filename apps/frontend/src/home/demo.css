@@ -1,0 +1,59 @@
+.editor-example { padding:clamp(1.7rem,3.55vw,3.5rem); background:#141414; border: 1px solid #393939; border-radius:1.35rem }
+.example-top,.example-bottom,.calendar-controls { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.example-top { padding-bottom:1.8rem; margin-bottom:2rem; border-bottom:1px solid var(--line) }
+.micro-display { font-size:clamp(2.35rem,3.8vw,3.75rem); line-height:1 }
+.example-body { display:grid; grid-template-columns: minmax(0,1.26fr) minmax(0,1fr); gap:6%; align-items:start }
+.example-body label,.sample-heading { display:block; font-size:1.15rem; font-weight:560; margin-bottom:.8rem; letter-spacing:-.03em }
+.example-form input,.example-form select,.example-form textarea { width:100%; border:1px solid #414141; background:#1b1b1b; padding:.87rem 1rem; border-radius:var(--radius); line-height:1.46; font-size:1rem; letter-spacing:-.02em }
+.example-form select { appearance:none; padding-inline:3.1rem 2.8rem }
+.example-form textarea { resize:vertical; min-height:7.8rem; display:block }
+.input-shell { position:relative; margin-bottom:1.5rem }
+.input-shell .icon { position:absolute; top:50%; transform:translateY(-50%); right:1rem; pointer-events:none }
+.input-shell .icon:first-child { left:1rem }
+.example-file,.demo-caption,.demo-benefits li,.result { display:flex; align-items:center; gap:.56rem; font-size:.9rem; color:#c3c3c3 }
+.example-file { margin:.85rem 0 1.65rem }
+.example-file .icon { width:1.06rem }
+.when { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:1.1rem }
+.when label { font-size:1rem; margin:0; min-width:0 }
+.when input { display:block; margin-top:.77rem; font-weight:440; min-height:3.1rem }
+.when input::-webkit-calendar-picker-indicator { cursor:pointer }
+.example-preview article { border:1px solid var(--edge); border-radius:.85rem; overflow:hidden; background:#1c1c1c }
+.example-preview .mini-head { padding:.95rem 1.25rem }
+.example-preview article img { width:100%; object-fit:cover; aspect-ratio:2.16; filter:grayscale(1) }
+.example-preview p { padding:1.1rem 1.25rem 0; color:var(--ink); line-height:1.44; overflow-wrap:anywhere; white-space:pre-wrap }
+.demo-caption { padding:.9rem 1.25rem; justify-content:flex-end; color:var(--soft); font-size:.86rem }
+.demo-caption .icon { width:1rem; height:1rem }
+.example-bottom { margin-top:1.8rem; border-top:1px solid var(--edge); padding-top:1.6rem }
+.example-actions { display:flex; gap:.75rem }
+.example-actions .action { min-height:3rem; padding:0 1.24rem; font-size:.96rem }
+.example-hint:not(:empty) { margin-top:1rem; font-size:.94rem; line-height:1.5; text-align:right }
+.demo-benefits { display:flex; justify-content:space-between; gap:1.4rem; margin-top:1.85rem }
+.demo-benefits li { font-size:.96rem; line-height:1.47 }
+.demo-benefits .icon { width:1.15rem }
+.calendar-layout { display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1fr); gap:8%; align-items:center }
+.calendar-layout .lead { margin-top:1.5rem }
+.schedule-list { margin-top:2.2rem }
+.schedule-list li { display:flex; align-items:flex-start; gap:.95rem }
+.schedule-list li+li { margin-top:1.35rem }
+.schedule-list h3,.agenda h3 { font-weight:570; font-size:1.15rem; letter-spacing:-.026em }
+.schedule-list p { margin-top:.26rem; font-size:.985rem }
+.schedule-list .icon { width:1.32rem; height:1.32rem }
+.calendar-box { padding:clamp(1.4rem,2.4vw,2.5rem); background:#181818; border:1px solid #3c3c3c; border-radius:1.25rem }
+.calendar-controls { justify-content:flex-start; gap:.5rem }
+.calendar-controls strong { font-size:clamp(1.35rem,1.8vw,1.8rem); margin-right:auto; font-weight:570; letter-spacing:-.045em }
+.calendar-controls .icon-btn { border:1px solid #434343; color:var(--ink); border-radius:.52rem }
+.calendar-controls .icon-btn:disabled { cursor:default; opacity:.34 }
+.week { margin:1.65rem 0 2rem; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:1.8% }
+.week button { border-radius:.75rem; background:#232323; padding:1rem 0; flex-direction:column; font-size:1.33rem; font-weight:580; letter-spacing:-.04em }
+.week button span { color:var(--muted); font-weight:450; font-size:.88rem; letter-spacing:0 }
+.week button[aria-pressed=true] { background:var(--ink); color:#111 }
+.week button[aria-pressed=true] span { color:#454545 }
+.week button:hover:not([aria-pressed=true]) { background:#343434 }
+.agenda { min-height:15rem }
+.agenda h3 { margin-bottom:1rem }
+.agenda-row { border-top:1px solid #373737; display:flex; align-items:center; gap:1.15rem; min-height:4.15rem; animation:rise var(--motion) both }
+.agenda-row .mono { font-size:.95rem; color:var(--muted); min-width:3rem }
+.agenda-row strong { font-size:1rem; font-weight:510 }
+.result { margin-left:auto; padding:.48rem .7rem; font-size:.83rem; border:1px solid #494949; border-radius:3rem; white-space:nowrap; gap:.35rem }
+.result .icon { width:1rem; height:1rem }
+.calendar-figure figcaption { text-align:center; margin-top:1.05rem }
