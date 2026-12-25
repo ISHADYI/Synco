@@ -1,0 +1,9 @@
+enum ConnectionSessionStatus {
+  PENDING
+  RESOLVED
+  COMPLETED
+  EXPIRED
+  CANCELLED
+
+  @@map("connection_session_status")
+}

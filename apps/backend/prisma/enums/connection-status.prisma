@@ -1,0 +1,8 @@
+enum ConnectionStatus {
+  PENDING
+  ACTIVE
+  DISABLED
+  REVOKED
+
+  @@map("connection_status")
+}
