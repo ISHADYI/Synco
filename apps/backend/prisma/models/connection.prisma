@@ -1,0 +1,22 @@
+model Connection {
+  id String @id @default(cuid())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  userId String @map("user_id")
+
+  platform Platform
+  status   ConnectionStatus @default(PENDING)
+
+  externalId String @map("external_id")
+
+  name     String
+  username String?
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([platform, externalId])
+  @@index([userId, status])
+
+  @@map("connections")
+}

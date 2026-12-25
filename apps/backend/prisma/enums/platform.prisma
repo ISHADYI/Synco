@@ -1,0 +1,7 @@
+enum Platform {
+  TELEGRAM
+  VK
+  INSTAGRAM
+
+  @@map("platform")
+}
